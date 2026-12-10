@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plateforme de gestion des mini-entreprises du collège.">
+  <meta name="theme-color" content="#172b4d">
+  <title>Mini-Entreprises — Plateforme</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Accueil Mini-Entreprises">
+        <span class="brand-mark">ME</span>
+        <span><strong>Mini-Entreprises</strong><small>PLATEFORME COLLÈGE</small></span>
+      </a>
+
+      <div class="workspace">
+        <label for="workspaceSelect">ESPACE ACTIF</label>
+        <select id="workspaceSelect" aria-label="Choisir l'espace de démonstration">
+          <option value="food">Nourriture</option>
+          <option value="octaling">Octaling · entreprise créatrice</option>
+          <option value="teacher">Vue professeur · supervision</option>
+        </select>
+      </div>
+
+      <nav class="navigation" aria-label="Navigation principale">
+        <p class="nav-heading">ESPACE DE TRAVAIL</p>
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Tableau de bord</button>
+        <button class="nav-item" data-page="company"><span>▣</span> Mon entreprise</button>
+        <button class="nav-item" data-page="members"><span>♙</span> Membres</button>
+        <button class="nav-item" data-page="meetings"><span>▦</span> Réunions</button>
+        <button class="nav-item" data-page="tasks"><span>☷</span> Tâches</button>
+        <button class="nav-item" data-page="documents"><span>▤</span> Documents</button>
+
+        <div class="admin-only">
+          <p class="nav-heading">ADMINISTRATION</p>
+          <button class="nav-item" data-page="admin-companies"><span>▣</span> Mini-entreprises</button>
+          <button class="nav-item" data-page="moderation"><span>◈</span> Modération</button>
+          <button class="nav-item" data-page="permissions"><span>⚙</span> Rôles & permissions</button>
+          <button class="nav-item" data-page="security"><span>⬡</span> Sécurité</button>
+        </div>
+
+        <div class="tech-only">
+          <p class="nav-heading">ESPACE TECHNIQUE</p>
+          <button class="nav-item" data-page="developer"><span>⌘</span> Développement</button>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="user-card">
+          <div class="avatar" id="avatar">U</div>
+          <div class="user-meta"><strong id="userName">Membre de démonstration</strong><small id="userRole">Membre · Nourriture</small></div>
+          <span class="status-dot" title="Mode démonstration"></span>
+        </div>
+        <p class="demo-label">MODE DÉMONSTRATION</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu">☰</button>
+        <div class="breadcrumb"><span>Plateforme</span><b>/</b><strong id="breadcrumbCurrent">Tableau de bord</strong></div>
+        <div class="top-actions">
+          <span class="privacy-pill"><span class="privacy-dot"></span><span id="privacyLabel">Espace privé</span></span>
+          <button class="icon-button" aria-label="Notifications" title="Notifications">♧</button>
+        </div>
+      </header>
+
+      <section class="page-wrap">
+        <div id="pageContent"></div>
+        <footer class="footer">Mini-Entreprises <span>•</span> Prototype 0.1 <span>•</span> Données fictives</footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
